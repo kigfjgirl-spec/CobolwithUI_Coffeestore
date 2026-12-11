@@ -1,7 +1,42 @@
 const previewProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8, image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=300&q=80', description: 'A little ritual, made at home.' },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12, image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=300&q=80', description: 'Hand-finished stoneware.' },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20, image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=300&q=80', description: 'A bright, balanced house roast.' },
+  { id: 'scorching-love', name: 'Scorching Love', priceCents: 35000, stock: 20, image: 'images/scorching-love.jpg', description: 'Costa Leona Series' },
+  { id: 'waves-of-memories', name: 'Waves of Memories', priceCents: 35000, stock: 20, image: 'images/waves-of-memories.jpg', description: 'Costa Leona Series' },
+  { id: 'island-of-fire', name: 'Island of Fire', priceCents: 35000, stock: 20, image: 'images/island-of-fire.jpg', description: 'Costa Leona Series' },
+  { id: 'blown-by-the-wind', name: 'Blown by the Wind', priceCents: 35000, stock: 20, image: 'images/blown-by-the-wind.jpg', description: 'Costa Leona Series' },
+  { id: 'what-lies-beneath-the-sand', name: 'What Lies Beneath the Sand', priceCents: 35000, stock: 20, image: 'images/what-lies-beneath-the-sand.jpg', description: 'Costa Leona Series' },
+  { id: 'sands-of-time', name: 'Sands of Time', priceCents: 35000, stock: 20, image: 'images/sands-of-time.jpg', description: 'Costa Leona Series' },
+  { id: 'ruling-the-wild-waves', name: 'Ruling the Wild Waves', priceCents: 35000, stock: 20, image: 'images/ruling-the-wild-waves.jpg', description: 'Costa Leona Series' },
+  { id: 'sunburned-heart', name: 'Sunburned Heart', priceCents: 35000, stock: 20, image: 'images/sunburned-heart.jpg', description: 'Costa Leona Series' },
+  { id: 'whispers-of-the-wind', name: 'Whispers of the Wind', priceCents: 35000, stock: 20, image: 'images/whispers-of-the-wind.jpg', description: 'Costa Leona Series' },
+  { id: 'love-in-the-dark', name: 'Love in the Dark', priceCents: 35000, stock: 20, image: 'images/love-in-the-dark.jpg', description: 'Costa Leona Series' },
+  { id: 'kissing-the-dust', name: 'Kissing the Dust', priceCents: 35000, stock: 20, image: 'images/kissing-the-dust.jpg', description: 'Costa Leona Series' },
+  { id: 'sweet-flames-of-vengeance', name: 'Sweet Flames of Vengeance', priceCents: 35000, stock: 20, image: 'images/sweet-flames-of-vengeance.jpg', description: 'Costa Leona Series' },
+  { id: 'after-the-chains', name: 'After the Chains', priceCents: 35000, stock: 20, image: 'images/after-the-chains.jpg', description: 'Costa Leona Series' },
+  { id: 'the-suns-heartbeat', name: "The Sun's Heartbeat", priceCents: 35000, stock: 20, image: 'images/the-suns-heartbeat.jpg', description: 'Costa Leona Series' },
+  { id: 'a-kiss-to-costa-leona', name: 'A Kiss to Costa Leona', priceCents: 35000, stock: 20, image: 'images/a-kiss-to-costa-leona.jpg', description: 'Costa Leona Series' },
+  { id: 'made-of-ruins', name: 'Made of Ruins', priceCents: 30000, stock: 20, image: 'images/made-of-ruins.jpg', description: 'After The Last Series' },
+  { id: 'made-of-glass', name: 'Made of Glass', priceCents: 30000, stock: 20, image: 'images/made-of-glass.jpg', description: 'After The Last Series' },
+  { id: 'made-of-scars', name: 'Made of Scars', priceCents: 30000, stock: 20, image: 'images/made-of-scars.jpg', description: 'After The Last Series' },
+  { id: 'made-of-ashes', name: 'Made of Ashes', priceCents: 30000, stock: 20, image: 'images/made-of-ashes.jpg', description: 'After The Last Series' },
+  { id: 'the-last-of-the-ruined', name: 'The Last of the Ruined', priceCents: 30000, stock: 20, image: 'images/the-last-of-the-ruined.jpg', description: 'After The Last Series' },
+  { id: 'whipped-entice', name: 'Whipped: Entice', priceCents: 30000, stock: 20, image: 'images/whipped-entice.jpg', description: 'Alegria Girls Series' },
+  { id: 'ripped-freya', name: 'Ripped: Freya', priceCents: 30000, stock: 20, image: 'images/ripped-freya.jpg', description: 'Alegria Girls Series' },
+  { id: 'tripped-lilienne', name: 'Tripped: Lilienne', priceCents: 30000, stock: 20, image: 'images/tripped-lilienne.jpg', description: 'Alegria Girls Series' },
+  { id: 'shelter-in-your-fingertips', name: 'Shelter in your Fingertips', priceCents: 30000, stock: 20, image: 'images/shelter-in-your-fingertips.jpg', description: 'Rara Avis Series' },
+  { id: 'a-call-to-your-arms', name: 'A Call to Your Arms', priceCents: 30000, stock: 20, image: 'images/a-call-to-your-arms.jpg', description: 'Rara Avis Series' },
+  { id: 'rushing-through-my-veins', name: 'Rushing Through My Veins', priceCents: 30000, stock: 20, image: 'images/rushing-through-my-veins.jpg', description: 'Rara Avis Series' },
+  { id: 'never-just-skin-deep', name: 'Never Just Skin Deep', priceCents: 30000, stock: 20, image: 'images/never-just-skin-deep.jpg', description: 'Rara Avis Series' },
+  { id: 'light-a-candle', name: 'Light A Candle', priceCents: 30000, stock: 20, image: 'images/light-a-candle.jpg', description: 'Viejo Series' },
+  { id: 'in-front-of-the-mirror', name: 'In Front of the Mirror', priceCents: 30000, stock: 20, image: 'images/in-front-of-the-mirror.jpg', description: 'Viejo Series' },
+  { id: 'at-midnight', name: 'At Midnight', priceCents: 30000, stock: 20, image: 'images/at-midnight.jpg', description: 'Viejo Series' },
+  { id: 'against-the-heart', name: 'Against the Heart', priceCents: 35000, stock: 20, image: 'images/against-the-heart.jpg', description: 'Azucarera Series' },
+  { id: 'getting-to-you', name: 'Getting To You', priceCents: 35000, stock: 20, image: 'images/getting-to-you.jpg', description: 'Azucarera Series' },
+  { id: 'hold-me-close', name: 'Hold Me Close', priceCents: 35000, stock: 20, image: 'images/hold-me-close.jpg', description: 'Azucarera Series' },
+  { id: 'nightfall-promised', name: 'Nightfall Promised', priceCents: 35000, stock: 20, image: 'images/nightfall-promised.jpg', description: 'City of Embers Series' },
+  { id: 'phantom-desires', name: 'Phantom Desires', priceCents: 35000, stock: 20, image: 'images/phantom-desires.jpg', description: 'City of Embers Series' },
+  { id: 'from-the-start', name: 'From The Start', priceCents: 30000, stock: 20, image: 'images/from-the-start.jpg', description: 'Nuevo Series' },
+  { id: 'it-was-you', name: 'It Was You', priceCents: 30000, stock: 20, image: 'images/it-was-you.jpg', description: 'Nuevo Series' },
+  { id: 'til-the-very-end', name: 'Til the Very End', priceCents: 30000, stock: 20, image: 'images/til-the-very-end.jpg', description: 'Nuevo Series' },
 ];
 
 let products = previewProducts.map((product) => ({ ...product }));
@@ -21,51 +56,81 @@ const previewNotice = document.querySelector('#preview-notice');
 const receipt = document.querySelector('#receipt');
 
 function formatMoney(cents) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
+  return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(cents / 100);
 }
-
 function renderProducts() {
-  productList.replaceChildren(...products.map((product) => {
-    const article = document.createElement('article');
-    article.className = 'product';
+  // I-group yung books base sa description = series name
+  const grouped = new Map();
+  products.forEach((product) => {
+    const series = previewProducts.find((item) => item.id === product.id)?.description || 'Other Books';
+    if (!grouped.has(series)) grouped.set(series, []);
+    grouped.get(series).push(product);
+  });
 
-    const image = document.createElement('img');
-    image.className = 'product-image';
-    image.src = product.image || previewProducts.find((item) => item.id === product.id).image;
-    image.alt = product.name;
-    image.loading = 'lazy';
+  // Gawin yung section per series
+  const sections = [...grouped.entries()].map(([series, seriesProducts]) => {
+    const section = document.createElement('div');
+    section.className = 'series-section';
 
-    const copy = document.createElement('div');
-    copy.className = 'product-copy';
-    const name = document.createElement('h3');
-    name.textContent = product.name;
-    const description = document.createElement('p');
-    description.textContent = previewProducts.find((item) => item.id === product.id).description;
-    const meta = document.createElement('div');
-    meta.className = 'product-meta';
-    const price = document.createElement('span');
-    price.textContent = formatMoney(product.priceCents);
-    const stock = document.createElement('span');
-    stock.textContent = `${product.stock} in stock`;
-    if (product.stock < 5) stock.className = 'stock-low';
-    meta.append(price, stock);
-    copy.append(name, description, meta);
+    const title = document.createElement('h2');
+    title.className = 'series-title';
+    title.textContent = series;
+    section.append(title);
 
-    const addButton = document.createElement('button');
-    addButton.className = 'add-button';
-    addButton.type = 'button';
-    addButton.textContent = 'Add to basket';
-    addButton.disabled = product.stock === 0 || (basket.get(product.id) || 0) >= product.stock;
-    addButton.addEventListener('click', () => {
-      basket.set(product.id, (basket.get(product.id) || 0) + 1);
-      checkoutMessage.textContent = '';
-      receipt.hidden = true;
-      render();
+    const row = document.createElement('div');
+    row.className = 'series-row';
+
+    seriesProducts.forEach((product) => {
+      const article = document.createElement('article');
+      article.className = 'product';
+
+      const image = document.createElement('img');
+      image.className = 'product-image';
+      image.src = product.image || previewProducts.find((item) => item.id === product.id).image;
+      image.alt = product.name;
+      image.loading = 'lazy';
+
+      const copy = document.createElement('div');
+      copy.className = 'product-copy';
+
+      const name = document.createElement('h3');
+      name.textContent = product.name;
+
+      const description = document.createElement('p');
+      description.textContent = previewProducts.find((item) => item.id === product.id).description;
+
+      const meta = document.createElement('div');
+      meta.className = 'product-meta';
+      const price = document.createElement('span');
+      price.textContent = formatMoney(product.priceCents);
+      const stock = document.createElement('span');
+      stock.textContent = `${product.stock} in stock`;
+      if (product.stock < 5) stock.className = 'stock-low';
+      meta.append(price, stock);
+
+      copy.append(name, description, meta);
+
+      const addButton = document.createElement('button');
+      addButton.className = 'add-button';
+      addButton.type = 'button';
+      addButton.textContent = 'Add to basket';
+      addButton.disabled = product.stock === 0 || (basket.get(product.id) || 0) >= product.stock;
+      addButton.addEventListener('click', () => {
+        basket.set(product.id, (basket.get(product.id) || 0) + 1);
+        checkoutMessage.textContent = '';
+        receipt.hidden = true;
+        render();
+      });
+
+      article.append(image, copy, addButton);
+      row.append(article);
     });
 
-    article.append(image, copy, addButton);
-    return article;
-  }));
+    section.append(row);
+    return section;
+  });
+
+  productList.replaceChildren(...sections);
 }
 
 function renderBasket() {

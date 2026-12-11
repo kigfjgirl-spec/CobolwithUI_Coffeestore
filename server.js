@@ -13,9 +13,52 @@ const contentTypes = {
 };
 
 const startingProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8 },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12 },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20 },
+  // COSTA LEONA - 350 = 35000 cents
+  { id: 'scorching-love', name: 'Scorching Love', priceCents: 35000, stock: 20 },
+  { id: 'waves-of-memories', name: 'Waves of Memories', priceCents: 35000, stock: 20 },
+  { id: 'island-of-fire', name: 'Island of Fire', priceCents: 35000, stock: 20 },
+  { id: 'blown-by-the-wind', name: 'Blown by the Wind', priceCents: 35000, stock: 20 },
+  { id: 'what-lies-beneath-the-sand', name: 'What Lies Beneath the Sand', priceCents: 35000, stock: 20 },
+  { id: 'sands-of-time', name: 'Sands of Time', priceCents: 35000, stock: 20 },
+  { id: 'ruling-the-wild-waves', name: 'Ruling the Wild Waves', priceCents: 35000, stock: 20 },
+  { id: 'sunburned-heart', name: 'Sunburned Heart', priceCents: 35000, stock: 20 },
+  { id: 'whispers-of-the-wind', name: 'Whispers of the Wind', priceCents: 35000, stock: 20 },
+  { id: 'love-in-the-dark', name: 'Love in the Dark', priceCents: 35000, stock: 20 },
+  { id: 'kissing-the-dust', name: 'Kissing the Dust', priceCents: 35000, stock: 20 },
+  { id: 'sweet-flames-of-vengeance', name: 'Sweet Flames of Vengeance', priceCents: 35000, stock: 20 },
+  { id: 'after-the-chains', name: 'After the Chains', priceCents: 35000, stock: 20 },
+  { id: 'the-suns-heartbeat', name: "The Sun's Heartbeat", priceCents: 35000, stock: 20 },
+  { id: 'a-kiss-to-costa-leona', name: 'A Kiss to Costa Leona', priceCents: 35000, stock: 20 },
+  // AFTER THE LAST - 300 = 30000 cents
+  { id: 'made-of-ruins', name: 'Made of Ruins', priceCents: 30000, stock: 20 },
+  { id: 'made-of-glass', name: 'Made of Glass', priceCents: 30000, stock: 20 },
+  { id: 'made-of-scars', name: 'Made of Scars', priceCents: 30000, stock: 20 },
+  { id: 'made-of-ashes', name: 'Made of Ashes', priceCents: 30000, stock: 20 },
+  { id: 'the-last-of-the-ruined', name: 'The Last of the Ruined', priceCents: 30000, stock: 20 },
+  // ALEGRIA GIRLS - 300
+  { id: 'whipped-entice', name: 'Whipped: Entice', priceCents: 30000, stock: 20 },
+  { id: 'ripped-freya', name: 'Ripped: Freya', priceCents: 30000, stock: 20 },
+  { id: 'tripped-lilienne', name: 'Tripped: Lilienne', priceCents: 30000, stock: 20 },
+  // RARA AVIS - 300
+  { id: 'shelter-in-your-fingertips', name: 'Shelter in your Fingertips', priceCents: 30000, stock: 20 },
+  { id: 'a-call-to-your-arms', name: 'A Call to Your Arms', priceCents: 30000, stock: 20 },
+  { id: 'rushing-through-my-veins', name: 'Rushing Through My Veins', priceCents: 30000, stock: 20 },
+  { id: 'never-just-skin-deep', name: 'Never Just Skin Deep', priceCents: 30000, stock: 20 },
+  // VIEJO - 300
+  { id: 'light-a-candle', name: 'Light A Candle', priceCents: 30000, stock: 20 },
+  { id: 'in-front-of-the-mirror', name: 'In Front of the Mirror', priceCents: 30000, stock: 20 },
+  { id: 'at-midnight', name: 'At Midnight', priceCents: 30000, stock: 20 },
+  // AZUCARERA - 350
+  { id: 'against-the-heart', name: 'Against the Heart', priceCents: 35000, stock: 20 },
+  { id: 'getting-to-you', name: 'Getting To You', priceCents: 35000, stock: 20 },
+  { id: 'hold-me-close', name: 'Hold Me Close', priceCents: 35000, stock: 20 },
+  // CITY OF EMBERS - 350
+  { id: 'nightfall-promised', name: 'Nightfall Promised', priceCents: 35000, stock: 20 },
+  { id: 'phantom-desires', name: 'Phantom Desires', priceCents: 35000, stock: 20 },
+  // NUEVO - 300
+  { id: 'from-the-start', name: 'From The Start', priceCents: 30000, stock: 20 },
+  { id: 'it-was-you', name: 'It Was You', priceCents: 30000, stock: 20 },
+  { id: 'til-the-very-end', name: 'Til the Very End', priceCents: 30000, stock: 20 },
 ];
 let products = startingProducts.map((product) => ({ ...product }));
 let checkoutQueue = Promise.resolve();
@@ -124,16 +167,10 @@ async function performCheckout(body) {
     return { status: 409, body: { error: output.slice('ERROR|'.length) } };
   }
 
-  const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})$/.exec(output);
-  if (!result) {
-    return {
-      status: 502,
-      body: { error: 'COBOL returned an unexpected checkout result.', detail: output, fix: COBOL_FIX },
-    };
-  }
-
-  const newStocks = result.slice(1, 4).map(Number);
-  const totalCents = Number(result[4]);
+  const result = output.split('|');
+if (result[0] !== 'OK' || result.length !== 40) { return { status: 502, body: { error: 'COBOL returned an unexpected checkout result.', detail: output, fix: COBOL_FIX }, }; }
+const newStocks = result.slice(1, 39).map(Number);
+const totalCents = Number(result[39]);
   if (orderItems.some((item, index) => newStocks[index] !== item.stock - item.quantity)) {
     return { status: 502, body: { error: 'COBOL returned inconsistent stock values.' } };
   }

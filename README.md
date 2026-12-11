@@ -1,4 +1,4 @@
-# Corner Shop Project
+# Jonaxx Bookstore
 
 The working shop project follows this path:
 
